@@ -9,7 +9,7 @@ each word starts with the last letter of the word before it, and every word feed
 reactor. Heat rises with each word and lifts your score multiplier to x5 — but heat
 cools every second, so you have to keep chaining fast. End a word on a hot letter
 for +50% points; a 7+ letter word triggers OVERLOAD for double points. Three wrong
-words melt the reactor down. 90 seconds on the clock, +4s per good word.
+words melt the reactor down. 90 seconds on the clock, +1s per good word.
 
 ## How to play
 
