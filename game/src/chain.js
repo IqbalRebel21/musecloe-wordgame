@@ -4,7 +4,7 @@
 import { isWord, randomWord, wordsStartingWith } from './words.js';
 
 export const ROUND_SECONDS = 90;
-export const TIME_BONUS_SECONDS = 4;
+export const TIME_BONUS_SECONDS = 1;
 export const MAX_STRIKES = 3;
 export const MIN_WORD = 3;
 export const OVERLOAD_LENGTH = 7;
@@ -42,6 +42,7 @@ export class ChainReactor {
     this.bestWord = '';
     this.bestPoints = 0;
     this.longestChain = 0;
+    this.chainRun = 0;
     this.wordsPlayed = 0;
     this.correct = 0;
     this.attempts = 0;
@@ -101,10 +102,11 @@ export class ChainReactor {
     this.used.add(word);
     this.wordsPlayed += 1;
     this.correct += 1;
-    this.longestChain = Math.max(this.longestChain, this.chain.length - 1);
+    this.chainRun += 1;
+    this.longestChain = Math.max(this.longestChain, this.chainRun);
     if (points > this.bestPoints) { this.bestPoints = points; this.bestWord = word; }
     this.heat = Math.min(100, this.heat + HEAT_PER_WORD + word.length + (hot ? HEAT_HOT_BONUS : 0));
-    this.timeLeft = Math.min(99, this.timeLeft + TIME_BONUS_SECONDS);
+    this.timeLeft = Math.min(ROUND_SECONDS, this.timeLeft + TIME_BONUS_SECONDS);
 
     // Dead end: no unused word starts with the letter this word ends on.
     const next = word.slice(-1);
@@ -114,6 +116,7 @@ export class ChainReactor {
       while (this.used.has(freshStart)) freshStart = randomWord();
       this.chain.push({ word: freshStart, points: 0, fresh: true });
       this.used.add(freshStart);
+      this.chainRun = 0;
     }
     return { ok: true, word, points, hot, overload, freshStart, multiplier: mult };
   }

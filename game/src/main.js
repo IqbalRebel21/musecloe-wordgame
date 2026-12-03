@@ -35,6 +35,7 @@ function startRound() {
 }
 
 function submitWord() {
+  if (game.over) return;
   const raw = input.value;
   if (!raw.trim()) return;
   const res = game.submit(raw);

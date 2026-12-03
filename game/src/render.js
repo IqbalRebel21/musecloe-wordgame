@@ -19,7 +19,7 @@ function tileHTML(entry, isLatest) {
 
 export function render(game) {
   $('score').textContent = String(game.score);
-  $('chainCount').textContent = String(Math.max(0, game.chain.length - 1));
+  $('chainCount').textContent = String(game.chainRun);
   const t = $('timer');
   t.textContent = String(Math.ceil(game.timeLeft));
   t.classList.toggle('low', game.timeLeft <= 10);
